@@ -119,13 +119,6 @@ const Login = () => {
   const { login, loading, isAuthenticated, user } = useAuth()
   const { theme, toggleTheme } = useTheme()
 
-  // Redirect authenticated user
-  if (isAuthenticated) {
-    if (user.role === "admin") return <Navigate to="/admin" replace />
-    if (user.role === "teacher") return <Navigate to="/dashboard" replace />
-    return <Navigate to="/records" replace />
-  }
-
   const activePortal = portalConfigs.find((p) => p.id === selectedPortal) || portalConfigs[0]
 
   // Check API health on mount
@@ -141,7 +134,7 @@ const Login = () => {
             message: res.data.message || "Server connected",
           })
         }
-      } catch (err) {
+      } catch {
         if (isMounted) {
           setApiStatus({
             online: false,
@@ -174,6 +167,13 @@ const Login = () => {
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [])
+
+  // Redirect authenticated user
+  if (isAuthenticated) {
+    if (user.role === "admin") return <Navigate to="/admin" replace />
+    if (user.role === "teacher") return <Navigate to="/dashboard" replace />
+    return <Navigate to="/records" replace />
+  }
 
   const handlePortalSwitch = (portal) => {
     setSelectedPortal(portal.id)

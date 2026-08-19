@@ -115,7 +115,7 @@ export default function AdminDashboard() {
 
     try {
       setProvisioning(true)
-      const result = await provisionUser({
+      await provisionUser({
         name,
         email,
         password,
