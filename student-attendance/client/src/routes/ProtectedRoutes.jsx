@@ -17,7 +17,8 @@ const ProtectedRoute = ({ children, allowedRoles = [] }) => {
   }
 
   if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
-    return <Navigate to={user.role === "teacher" ? "/dashboard" : "/records"} replace />
+    const targetPath = user.role === "admin" ? "/admin" : user.role === "teacher" ? "/dashboard" : "/records"
+    return <Navigate to={targetPath} replace />
   }
 
   return children
